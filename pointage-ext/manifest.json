@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Pointage – Heure de sortie",
+  "version": "1.0.0",
+  "description": "Calcule l'heure de sortie théorique et l'heure de sortie au plus tôt (avec l'écart) sur l'Espace RH - Pointage en ligne.",
+  "permissions": ["storage", "alarms", "notifications"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Heure de sortie",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["calc.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

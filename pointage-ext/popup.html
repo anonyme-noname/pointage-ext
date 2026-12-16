@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; width: 320px; font-family: "Trebuchet MS", Verdana, Arial, sans-serif; color: #444; background: #e4e9e2; }
+  header { background: #2b2b2b; color: #fff; font-weight: bold; padding: 10px 14px; font-size: 15px; letter-spacing: .3px; }
+  section { background: #fff; margin: 10px; padding: 10px 12px; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+  h2 { margin: 0 0 8px; color: #c2006b; font-weight: normal; font-size: 17px; }
+  .big { display: flex; justify-content: space-around; text-align: center; }
+  .big div b { display: block; font-size: 26px; color: #c2006b; }
+  .big div:last-child b { color: #2b2b2b; }
+  .big small { font-size: 11px; text-transform: uppercase; font-weight: bold; color: #555; }
+  .muted { font-size: 12px; color: #777; text-align: center; margin-top: 6px; }
+  .warn { background: #fff4e5; border-left: 4px solid #e06000; color: #7a3a00; font-size: 12px; padding: 6px 8px; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #c2006b; color: #fff; padding: 3px; }
+  td { padding: 2px 4px; }
+  tr:nth-child(even) td { background: #f3f1ec; }
+  input[type=text] { width: 60px; padding: 3px 5px; border: 1px solid #ccc; font: inherit; text-align: center; }
+  input.bad { border-color: #e00000; background: #ffecec; }
+  .line { display: flex; align-items: center; justify-content: space-between; font-size: 13px; margin-top: 8px; gap: 6px; }
+  button { background: #c2006b; color: #fff; border: 0; font: bold 13px inherit; font-family: inherit; padding: 6px 14px; cursor: pointer; border-radius: 2px; }
+  button:hover { background: #a3005a; }
+  .actions { text-align: center; margin-top: 10px; }
+  #saved { color: #1a8a3a; font-size: 12px; margin-left: 8px; opacity: 0; transition: opacity .3s; }
+</style>
+</head>
+<body>
+  <header>Pointage – Heure de sortie</header>
+  <section id="today">
+    <h2>Aujourd'hui</h2>
+    <div id="summary" class="muted">Ouvrez la page de pointage pour lancer le calcul.</div>
+  </section>
+  <section>
+    <h2>Durées par jour</h2>
+    <table><thead><tr><th>Jour</th><th>Durée</th></tr></thead><tbody id="days"></tbody></table>
+    <div class="line"><span>Pause méridienne minimale</span><span><input type="text" id="pauseMin" style="width:40px"> min</span></div>
+    <div class="line"><span>si la journée dépasse</span><input type="text" id="pauseIfOver"></div>
+    <div class="line"><span>Plage pause (2e/3e pointage)</span><span><input type="text" id="lunchFrom" style="width:52px"> à <input type="text" id="lunchTo" style="width:52px"></span></div>
+    <div class="line"><span>Contrôle oubli de pointage après</span><input type="text" id="warnAfter"></div>
+    <div class="line"><label><input type="checkbox" id="notify"> Me notifier</label>
+      <span><input type="text" id="notifyBefore" style="width:40px"> min avant</span></div>
+    <div class="actions"><button id="save">Enregistrer</button><span id="saved">✔ enregistré</span></div>
+  </section>
+  <script src="calc.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
